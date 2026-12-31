@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d22">
+<title>A Little New Year Surprise | 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--gold:#ffd98a;--pink:#ff8eb4;--ink:#080d22}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% -15%,#354b83 0,#141d43 36%,#080d22 75%);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:34px 16px}
+.panel{width:min(100%,760px);text-align:center;padding:clamp(26px,6vw,58px);border:1px solid #ffffff26;border-radius:30px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 25px 90px #0008;backdrop-filter:blur(16px)}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;font-weight:700}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(42px,9vw,76px);line-height:1.06;margin:18px 0 4px}
+h1 span{color:var(--gold);font-style:italic}
+.year{font-size:clamp(76px,17vw,138px);font-weight:800;line-height:1.05;letter-spacing:5px;background:linear-gradient(100deg,#fff3d4,#ffc85e 45%,#ff91b4 75%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 22px #ffbb5a35)}
+.subtitle{max-width:520px;margin:18px auto 24px;color:#e2e7ff;line-height:1.8;font-size:16px}
+.countdown{display:flex;justify-content:center;gap:10px;margin:24px 0 30px;flex-wrap:wrap}
+.unit{min-width:76px;padding:12px 10px;border:1px solid #ffffff24;border-radius:15px;background:#080d224d}
+.unit strong{display:block;font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit small{font-size:10px;letter-spacing:2px;color:#c9d0ee}
+.formbox{margin:26px auto 0;max-width:500px;padding:20px;border-radius:20px;background:#070c20a8;border:1px solid #ffffff20;text-align:left}
+label{display:block;font-size:12px;color:#dce2ff;margin:0 0 7px}
+input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #ffffff2d;background:#111a39;color:white;font-size:15px;outline:none;margin-bottom:14px}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd98a20}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:30px;padding:14px 21px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(100deg,#ffdc91,#ff9dbb);color:#24152b}
+.secondary{background:#ffffff12;border:1px solid #ffffff35;color:#fff}
+.result{display:none;margin:24px auto 0;padding:22px;border:1px solid #ffdf9b55;border-radius:18px;background:linear-gradient(135deg,#ffdf9b18,#ff91b418)}
+.result.show{display:block;animation:pop .45s ease}
+.result h2{font-family:'Playfair Display',serif;color:var(--gold);font-size:clamp(25px,5vw,38px);margin:0 0 10px}
+.result p{line-height:1.7;color:#f5f0ff;margin:0}
+.note{margin-top:25px;color:#aeb8df;font-size:11px;letter-spacing:1px}
+.heart{color:#ff91b4}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:480px){.panel{border-radius:22px}.formbox{padding:16px}.unit{min-width:65px}.unit strong{font-size:22px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap"><main class="panel">
+  <div class="eyebrow">✦ A NEW CHAPTER BEGINS ✦</div>
+  <h1>Happy <span>New Year</span></h1>
+  <div class="year">2027</div>
+  <p class="subtitle">May the coming year fill your days with laughter, your heart with peace, and your journey with wonderful new possibilities.</p>
+
+  <div class="countdown" aria-label="Countdown to New Year">
+    <div class="unit"><strong id="days">00</strong><small>DAYS</small></div>
+    <div class="unit"><strong id="hours">00</strong><small>HOURS</small></div>
+    <div class="unit"><strong id="minutes">00</strong><small>MINUTES</small></div>
+    <div class="unit"><strong id="seconds">00</strong><small>SECONDS</small></div>
+  </div>
+
+  <section class="formbox">
+    <label for="to">WHO ARE YOU WISHING?</label>
+    <input id="to" maxlength="40" placeholder="Enter their name (e.g. Friend)">
+    <label for="from">YOUR NAME</label>
+    <input id="from" maxlength="40" placeholder="Enter your name">
+    <div class="actions">
+      <button class="primary" onclick="createWish()">Create Surprise ✨</button>
+      <button class="secondary" onclick="sharePage()">Share Website ↗</button>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2 id="greeting">A special wish for you!</h2>
+    <p id="message">May 2027 bring you happiness, good health and success. Keep shining! ❤️</p>
+    <div class="actions" style="margin-top:17px">
+      <button class="primary" onclick="sharePersonal()">Send this wish on WhatsApp</button>
+      <button class="secondary" onclick="copyLink()">Copy personal link</button>
+    </div>
+  </section>
+  <div class="note">MADE WITH <span class="heart">♥</span> TO SPREAD HAPPINESS</div>
+</main></div>
+<script>
+const params=new URLSearchParams(location.search);
+const toInput=document.getElementById('to'),fromInput=document.getElementById('from');
+if(params.get('to'))toInput.value=params.get('to');
+if(params.get('from'))fromInput.value=params.get('from');
+function updateCountdown(){
+ const target=new Date('2027-01-01T00:00:00').getTime(),diff=Math.max(0,target-Date.now());
+ const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+updateCountdown();setInterval(updateCountdown,1000);
+function makeUrl(){const u=new URL(location.href);u.search='';u.searchParams.set('to',toInput.value.trim()||'Friend');u.searchParams.set('from',fromInput.value.trim()||'A friend');return u.toString()}
+function createWish(){
+ const to=toInput.value.trim()||'Friend',from=fromInput.value.trim()||'A friend';
+ document.getElementById('greeting').textContent=`Happy New Year, ${to}! 🎉`;
+ document.getElementById('message').textContent=`Wishing you 365 days of happiness, good health, new adventures and beautiful memories. With warm wishes, ${from}. ❤️`;
+ document.getElementById('result').classList.add('show');
+ history.replaceState({},'',makeUrl());burst(innerWidth/2,innerHeight/2);
+}
+function sharePage(){const url=makeUrl();const text='🎆 I made a little New Year surprise for you! Open this link: '+url;if(navigator.share)navigator.share({title:'Happy New Year 2027',text,url}).catch(()=>{});else copyText(text)}
+function sharePersonal(){const text=document.getElementById('greeting').textContent+'\n'+document.getElementById('message').textContent+'\n\nOpen your surprise: '+makeUrl();location.href='https://wa.me/?text='+encodeURIComponent(text)}
+function copyLink(){copyText(makeUrl())}
+function copyText(t){if(navigator.clipboard&&location.protocol==='https:')navigator.clipboard.writeText(t).then(()=>alert('Copied! Now share it with your friend.'));else prompt('Copy this link:',t)}
+// Fireworks canvas
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let W,H,parts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',size);size();
+function burst(x,y){const colors=['#ffd166','#ff8eb4','#a8c7ff','#ffffff','#d9b8ff'];for(let i=0;i<85;i++){let a=Math.random()*Math.PI*2,s=Math.random()*4.7+0.7;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,color:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*2+1})}}
+function frame(){ctx.clearRect(0,0,W,H);parts=parts.filter(p=>p.life>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/90);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}
+frame();setInterval(()=>burst(Math.random()*W,Math.random()*H*.55),950);
+if(params.get('to')){createWish()}
+</script>
+</body></html>
