@@ -4,245 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Bauni ❤️ | New Year 2027</title>
+<title>Happy New Year 2027 ❤️</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- color:white;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#160b32,#40133e,#090d27);
- overflow-x:hidden;
- padding:20px;
+* {
+    box-sizing: border-box;
 }
 
-.card{
- width:100%;
- max-width:550px;
- padding:35px 23px;
- border-radius:25px;
- background:#ffffff16;
- border:1px solid #ffffff40;
- box-shadow:0 0 50px #ff65a533;
- backdrop-filter:blur(12px);
- position:relative;
- z-index:2;
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #16002b, #4b145e, #9c276d);
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
 }
 
-h1{
- color:#ffb8d1;
- font-size:clamp(30px,8vw,45px);
+.container {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 25px 18px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 22px;
+    box-shadow: 0 0 30px #ff76a955;
 }
 
-.year{
- font-size:65px;
- color:#ffd98a;
- font-weight:bold;
+h1 {
+    color: #ffb6d5;
+    font-size: 35px;
 }
 
-p{
- line-height:1.8;
- font-size:16px;
+h2 {
+    color: #ffd1e4;
 }
 
-button{
- background:linear-gradient(90deg,#ff76a9,#ffcf8b);
- border:0;
- padding:14px 24px;
- border-radius:30px;
- font-weight:bold;
- font-size:16px;
- cursor:pointer;
- margin-top:15px;
- color:#32152b;
+p {
+    line-height: 1.8;
+    font-size: 17px;
 }
 
-button:hover{
- transform:scale(1.05);
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 24px;
+    margin: 12px 5px;
+    background: #ff5c9a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-#surprise{
- display:none;
- margin-top:25px;
- animation:show 1s ease;
+button:hover {
+    background: #ff267c;
 }
 
-.memory-title{
- color:#ffb8d1;
- margin-top:25px;
+#surprise {
+    display: none;
+    margin-top: 22px;
+    animation: fade 1.2s ease;
 }
 
-.memory-photo{
- width:100%;
- max-height:520px;
- object-fit:contain;
- border-radius:18px;
- border:3px solid #ffb8d1;
- box-shadow:0 0 25px #ff76a955;
- margin-top:12px;
+.memory-video {
+    width: 100%;
+    max-height: 520px;
+    border-radius: 18px;
+    border: 3px solid #ffb8d1;
+    box-shadow: 0 0 25px #ff76a955;
+    margin-top: 12px;
+    background: black;
 }
 
-.photo-caption{
- color:#ffd98a;
- font-size:14px;
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.heart{
- position:fixed;
- bottom:-30px;
- animation:float 7s linear infinite;
- font-size:25px;
- z-index:1;
- pointer-events:none;
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
 }
 
-@keyframes float{
- to{
-  transform:translateY(-110vh) rotate(360deg);
-  opacity:0;
- }
-}
-
-@keyframes show{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.footer{
- margin-top:25px;
- color:#ffcfdf;
- font-size:12px;
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="container">
 
- <div style="letter-spacing:4px;color:#ffd98a">
-  ✨ A SPECIAL SURPRISE ✨
- </div>
+    <h1>🎉 Happy New Year 2027 🎉</h1>
 
- <h1>Happy New Year ❤️</h1>
+    <h2>Dear Bauni ❤️</h2>
 
- <div class="year">2027</div>
+    <p>
+        A new year brings new hopes, new dreams
+        and beautiful memories.
+    </p>
 
- <h2>Dear Bauni 🥰</h2>
+    <button onclick="openSurprise()">
+        Open Your Surprise ❤️
+    </button>
 
- <p>
- Pata nahi aane wala saal kaisa hoga,
- lekin meri dua hai ki tumhari life mein
- hamesha khushiyan rahein.
- </p>
+    <div id="surprise">
 
- <button onclick="openSurprise()">
- Open Your Surprise ❤️
- </button>
+        <h2>Our Special Video 🎬</h2>
 
- <div id="surprise">
+        <video class="memory-video"
+               controls
+               playsinline
+               preload="metadata">
+            <source src="bauni-ayana.mp4" type="video/mp4">
+            Your browser does not support the video.
+        </video>
 
-  <h2 style="color:#ffb8d1">
-   For You, Bauni ❤️
-  </h2>
+        <h2>My Special Message 💌</h2>
 
-  <h2 class="memory-title">
-   Our Memories 💕
-  </h2>
+        <p>
+            Tumhare chehre ki smile kabhi kam na ho.
+            Tum apne har sapne ko poora karo aur
+            life mein bahut aage badho. ❤️
+        </p>
 
-  <img
-   class="memory-photo"
-   src="bauni-ayana.webp"
-   alt="Bauni and Ayana together"
-  >
+        <p>
+            Bas itna kehna hai ki tum meri life ka
+            ek bahut special hissa ho.
+            Hamesha khush rehna aur apna khayal rakhna. ❤️
+        </p>
 
-  <div class="photo-caption">
-   A Beautiful Memory Together ❤️
-  </div>
+        <h2>With Love, Ayana ❤️</h2>
 
-  <p>
-   Tumhare chehre ki smile kabhi kam na ho.
-   Tum apne har sapne ko poora karo aur
-   life mein bahut aage badho.
-  </p>
+        <button onclick="shareWhatsApp()">
+            Share on WhatsApp 💚
+        </button>
 
-  <p>
-   Bas itna kehna hai ki tum meri life ka
-   ek bahut special hissa ho.
-   Hamesha khush rehna aur apna khayal rakhna. ❤️
-  </p>
-
-  <h2>With Love, Ayana ❤️</h2>
-
-  <h3>Happy New Year 2027! 🎆</h3>
-
-  <button onclick="shareWish()">
-   Share Wish 💌
-  </button>
-
- </div>
-
- <div class="footer">
-  Made with ❤️ Just For You
- </div>
+    </div>
 
 </div>
 
 <script>
-
-function openSurprise(){
-
- const surprise=document.getElementById("surprise");
-
- surprise.style.display="block";
-
- if(!window.heartsCreated){
-
-  window.heartsCreated=true;
-
-  for(let i=0;i<40;i++){
-
-   let h=document.createElement("div");
-
-   h.className="heart";
-
-   h.innerHTML=["❤️","💕","💖","✨","🌹"][i%5];
-
-   h.style.left=Math.random()*100+"%";
-
-   h.style.animationDelay=Math.random()*4+"s";
-
-   document.body.appendChild(h);
-
-  }
-
- }
-
+function openSurprise() {
+    document.getElementById("surprise").style.display = "block";
 }
 
-function shareWish(){
+function shareWhatsApp() {
+    const message =
+        "Happy New Year 2027 Bauni! ❤️🎉\n\n" +
+        "Open your special surprise here:\n" +
+        window.location.href +
+        "\n\nWith Love, Ayana ❤️";
 
- const msg=
- "❤️ Happy New Year 2027 Bauni! ❤️\n\n"+
- "Tumhare chehre ki smile kabhi kam na ho. "+
- "Tum apne har sapne ko poora karo aur life mein bahut aage badho.\n\n"+
- "Hamesha khush rehna aur apna khayal rakhna. ❤️\n\n"+
- "With Love, Ayana ❤️";
-
- window.open(
- "https://wa.me/?text="+encodeURIComponent(msg),
- "_blank"
- );
-
+    window.open(
+        "https://wa.me/?text=" + encodeURIComponent(message),
+        "_blank"
+    );
 }
 
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 700);
 </script>
 
 </body>
